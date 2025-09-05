@@ -1,0 +1,184 @@
+/**
+ * @file src/pages/HomePage.css
+ * @description Foglio di stile CSS per la pagina principale (HomePage).
+ * Contiene tutti gli stili specifici per layout, animazioni e componenti
+ * utilizzati nella homepage, migliorando l'organizzazione e la manutenibilità.
+ */
+
+/* --- Variabili CSS Globali (Custom Properties) --- */
+/* Definiamo colori e valori comuni per mantenere la coerenza visiva. */
+:root {
+    --primary-color: #0d6efd;     /* Blu primario di Bootstrap */
+    --light-bg: #f8f9fa;          /* Sfondo grigio chiaro */
+    --white: #ffffff;             /* Bianco */
+}
+
+/* --- Stili di Base --- */
+/* Assicuriamo che lo sfondo del corpo della pagina sia pulito e bianco. */
+body {
+    background-color: var(--white);
+}
+
+/* --- Animazioni e Transizioni --- */
+
+/* Transizione generica per effetti di opacità e trasformazione.
+   Utilizza una curva di `cubic-bezier` per un'animazione più fluida e naturale. */
+.transform-transition {
+    transition: opacity 0.8s cubic-bezier(0.165, 0.84, 0.44, 1), transform 0.8s cubic-bezier(0.165, 0.84, 0.44, 1);
+}
+
+/* Animazione di dissolvenza in entrata (da trasparente a opaco). */
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Animazione che combina dissolvenza e scorrimento verso l'alto. */
+@keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Classi di utilità per applicare le animazioni. */
+.fade-in {
+    animation: fadeIn 0.8s ease-out forwards;
+}
+.fade-in-up {
+    animation: fadeInUp 0.8s ease-out forwards;
+}
+
+/* --- Sezione Eroe (Hero Section) Minimalista --- */
+.hero-section-minimal {
+    /* Un gradiente sottile per dare profondità visiva allo sfondo. */
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    min-height: 50vh; /* Altezza minima per occupare una buona parte dello schermo. */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #333; /* Testo scuro per un buon contrasto. */
+}
+
+/* Stile per il cursore lampeggiante dell'effetto "Typewriter". */
+.typewriter-cursor {
+    display: inline-block;
+    margin-left: 5px;
+    width: 4px;
+    height: 1em; /* Altezza relativa alla dimensione del font. */
+    background-color: var(--primary-color);
+    animation: blink 0.7s infinite; /* Animazione di lampeggio. */
+    vertical-align: middle;
+}
+
+/* Animazione di lampeggio per il cursore. */
+@keyframes blink {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0; }
+}
+
+/* --- Stili per Componenti Specifici --- */
+
+/* Stile per le card delle destinazioni in evidenza. */
+.card-feature-no-img {
+    background-color: var(--white);
+    /* Transizione fluida per l'effetto hover. */
+    transition: transform 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.1), box-shadow 0.3s ease;
+}
+.card-feature-no-img:hover {
+    transform: translateY(-5px); /* Solleva leggermente la card. */
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.1) !important; /* Aggiunge un'ombra più pronunciata. */
+}
+
+/* Effetto di "galleggiamento" (float) per l'icona all'interno della card quando ci si passa sopra. */
+.card-feature-no-img .card-icon-float {
+     transition: transform 0.3s ease-in-out;
+}
+.card-feature-no-img:hover .card-icon-float {
+    transform: translateY(-10px); /* Sposta l'icona verso l'alto. */
+}
+
+/* Wrapper per le icone delle "features" principali (es. sezione "Pianificatore Intelligente"). */
+.icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 70px;
+    height: 70px;
+    background-color: rgba(13, 110, 253, 0.1); /* Sfondo blu semi-trasparente. */
+    border-radius: 15px; /* Bordi leggermente arrotondati. */
+}
+
+/* Wrapper per le icone delle "features" avanzate (es. sezione "Potente e Personalizzabile"). */
+.advanced-icon-wrapper {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 50px;
+    height: 50px;
+    background-color: rgba(13, 110, 253, 0.1);
+    border-radius: 50%; /* Cerchio perfetto. */
+    flex-shrink: 0; /* Evita che il contenitore si restringa se lo spazio è poco. */
+}
+
+/* --- Stili per la Timeline (Sezione "Come Funziona") --- */
+.timeline-container {
+    max-width: 800px;
+    margin: 0 auto; /* Centra il contenitore. */
+    position: relative; /* Necessario per posizionare la linea verticale. */
+}
+
+/* Linea verticale centrale che collega gli elementi della timeline. */
+.timeline-container::before {
+    content: '';
+    position: absolute;
+    left: 24px; /* Posizionata al centro dell'icona (che è larga 48px). */
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background-color: #e9ecef; /* Grigio chiaro. */
+}
+
+.timeline-item {
+    position: relative; /* Assicura che l'elemento sia posizionato correttamente rispetto alla linea. */
+}
+
+/* Cerchio numerato che indica il passo nella timeline. */
+.timeline-icon .step-number {
+    width: 48px;
+    height: 48px;
+    background-color: var(--primary-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    font-size: 1.2rem;
+    box-shadow: 0 0 0 4px var(--white); /* Crea un bordo bianco per staccare l'icona dalla linea. */
+    position: relative; /* Mantiene l'icona sopra la linea. */
+}
+
+/* --- Stili per il Footer Moderno --- */
+.footer-modern {
+    background-color: var(--light-bg); /* Sfondo grigio chiaro. */
+}
+
+/* Stile per i link nel footer. */
+.footer-link {
+    text-decoration: none;
+    color: #6c757d; /* Colore grigio 'muted' di Bootstrap. */
+    transition: color 0.2s ease;
+}
+.footer-link:hover {
+    color: var(--primary-color);
+    text-decoration: underline; /* Sottolinea al passaggio del mouse. */
+}
+
+/* Stile per le icone social nel footer. */
+.footer-social-icon {
+    color: #6c757d;
+    font-size: 1.2rem;
+    transition: color 0.2s ease;
+}
+.footer-social-icon:hover {
+    color: var(--primary-color); /* Cambia colore al passaggio del mouse. */
+}

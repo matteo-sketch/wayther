@@ -1,0 +1,54 @@
+/*
+ * File: src/App.css
+ * Descrizione: Stili globali e di base per l'applicazione, principalmente utilizzati
+ * per il layout iniziale e le animazioni del logo di esempio.
+ */
+
+/* Imposta il layout principale dell'applicazione, centrato e con padding. */
+#root {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 2rem;
+  text-align: center;
+}
+
+/* Stili per il logo, inclusa l'animazione al passaggio del mouse. */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter; /* Ottimizza le prestazioni dell'animazione. */
+  transition: filter 300ms;
+}
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Animazione di rotazione infinita per il logo. */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Applica l'animazione se l'utente non ha preferenze per la riduzione del movimento. */
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
+  }
+}
+
+/* Stile generico per le card. */
+.card {
+  padding: 2em;
+}
+
+/* Stile per testi informativi o di aiuto. */
+.read-the-docs {
+  color: #888;
+}

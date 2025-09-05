@@ -1,0 +1,99 @@
+/*
+ * File: src/pages/TripDetailPage.css
+ * Descrizione: Fogli di stile specifici per la pagina di dettaglio dell'itinerario.
+ * Definisce l'aspetto della timeline verticale utilizzata per visualizzare le tappe del viaggio.
+ */
+
+/* Contenitore principale della timeline. */
+.timeline {
+    position: relative;
+}
+
+/* Un singolo elemento (tappa) nella timeline. */
+.timeline-item {
+    display: flex;
+    gap: 1.5rem; /* Spazio tra l'icona e il contenuto. */
+}
+
+/* Contenitore per l'icona e la linea verticale. */
+.timeline-icon {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+/* Cerchio che contiene l'icona della tappa. */
+.timeline-icon .icon-circle {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #e9ecef; /* Colore di default. */
+    color: #6c757d;
+    z-index: 1; /* Assicura che sia sopra la linea. */
+}
+
+/* Stile per la prima tappa (partenza). */
+.timeline-item:first-child .icon-circle {
+    background-color: #0d6efd; /* Blu primario. */
+    color: #fff;
+}
+
+/* Stile per l'ultima tappa (destinazione finale). */
+.timeline-item:last-child .icon-circle {
+    background-color: #198754; /* Verde successo. */
+    color: #fff;
+}
+
+/* Linea verticale che collega le icone delle tappe. */
+.timeline-icon .icon-line {
+    width: 2px;
+    flex-grow: 1; /* Si estende per riempire lo spazio verticale. */
+    background-color: #e9ecef;
+}
+
+/* L'ultima tappa non ha una linea che prosegue verso il basso. */
+.timeline-item:last-child .icon-line {
+    display: none;
+}
+
+/* Contenitore per la card della tappa. */
+.timeline-content {
+    flex-grow: 1;
+    padding-bottom: 2.5rem; /* Spazio sotto ogni tappa. */
+}
+
+/* Layout a griglia per organizzare le informazioni della tappa (nome, meteo, azioni). */
+.trip-row {
+    display: grid;
+    grid-template-columns: 1fr auto 1fr; /* 3 colonne: sinistra, centro (auto), destra. */
+    align-items: center;
+    gap: 1rem;
+}
+
+/* Sezione sinistra (nome tappa, note). */
+.trip-left {
+    min-width: 0; /* Previene overflow del testo. */
+}
+
+/* Sezione centrale (info meteo). */
+.trip-center {
+    justify-self: center;
+    text-align: center;
+    min-width: 320px; /* Larghezza minima per contenere le info meteo. */
+}
+
+/* Sezione destra (pulsante elimina). */
+.trip-right {
+    justify-self: end;
+}
+
+/* Layout responsive per schermi più piccoli. */
+@media (max-width: 992px) {
+    .trip-row {
+        /* Su schermi piccoli, le sezioni si impilano verticalmente. */
+        grid-template-columns: 1fr;
+    }
+}
